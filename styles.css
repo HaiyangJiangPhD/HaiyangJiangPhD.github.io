@@ -69,6 +69,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline
 .theme-icon { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .hero { min-height: min(650px, calc(100svh - 4.5rem)); display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 2rem; padding-block: 3.5rem; }
+.hero-portrait { width: min(100%, 17rem); aspect-ratio: 4 / 5; justify-self: center; margin: 0; overflow: hidden; border-radius: 48% 48% .5rem .5rem; background: var(--surface); }
+.hero-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
 .eyebrow { margin: 0 0 1rem; color: var(--accent); font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .status-dot { display: inline-block; width: .5rem; height: .5rem; margin-right: .45rem; border-radius: 50%; background: var(--accent); vertical-align: .05rem; }
 h1, h2, h3, p { margin-top: 0; }
@@ -87,6 +89,10 @@ h1 { max-width: 800px; margin-bottom: .2rem; font-size: clamp(2.7rem, 5.2vw, 4.8
 .about-lead { max-width: 450px; font-family: var(--serif); font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.35; }
 .about-copy { max-width: 600px; color: var(--muted); }
 .about-copy p:last-child { margin-bottom: 0; }
+.contact-list { display: grid; gap: .75rem; max-width: 34rem; margin: 0; font-style: normal; }
+.contact-list p { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; margin: 0; color: var(--muted); }
+.contact-list a { color: var(--text); text-decoration-color: var(--border); text-underline-offset: .2em; overflow-wrap: anywhere; }
+.contact-list a:hover { color: var(--accent); }
 .skills-section { background: var(--surface); }
 .section-intro { max-width: 540px; margin-bottom: 0; color: var(--muted); }
 .skills-grid { display: grid; grid-template-columns: 1fr; gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--border); border: 1px solid var(--border); }
@@ -104,16 +110,16 @@ h1 { max-width: 800px; margin-bottom: .2rem; font-size: clamp(2.7rem, 5.2vw, 4.8
 .footer-content a { color: var(--text); text-decoration: none; }
 
 @media (min-width: 760px) {
-  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero { grid-template-columns: minmax(0, 1.6fr) minmax(220px, .7fr); }
   .about-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
   .skill-card:nth-child(-n + 2) { min-height: 179px; padding: 1rem; }
   .skill-card:first-child .software-slots { margin-top: .5rem; }
   .skill-card:first-child .software-logo { height: 3.25rem; }
   .skill-card:nth-child(2), .skill-card:nth-child(4) { position: relative; }
-  .skill-card:nth-child(2) .skill-illustrations { position: absolute; top: 1.75rem; right: 1rem; margin: 0; padding: 0; min-height: 0; }
+  .skill-card:nth-child(2) .skill-illustrations { position: absolute; top: 2.75rem; right: 1rem; margin: 0; padding: 0; min-height: 0; }
   .skill-card:nth-child(2) .skill-illustrations img { width: 6rem; height: 6rem; }
-  .skill-card:nth-child(4) .skill-illustrations { position: absolute; inset: 1rem 1rem 1rem auto; display: block; width: 6rem; min-height: 0; margin: 0; padding: 0; }
+  .skill-card:nth-child(4) .skill-illustrations { position: absolute; inset: 2rem 1rem 0 auto; display: block; width: 6rem; min-height: 0; margin: 0; padding: 0; }
   .skill-card:nth-child(4) .skill-illustrations img { position: absolute; right: 0; width: 6rem; height: 6rem; }
   .skill-card:nth-child(4) .skill-illustrations img:first-child { top: 1rem; }
   .skill-card:nth-child(4) .skill-illustrations img:nth-child(2) { bottom: 1.5rem; }
@@ -121,6 +127,8 @@ h1 { max-width: 800px; margin-bottom: .2rem; font-size: clamp(2.7rem, 5.2vw, 4.8
 }
 
 @media (max-width: 759px) {
+  .hero { min-height: auto; }
+  .hero-portrait { width: min(72vw, 17rem); }
   .skill-card:nth-child(2) .skill-illustrations { margin-top: 1rem; }
   .skill-card:nth-child(4) .skill-illustrations { flex-direction: row; margin-top: 1rem; }
 }
