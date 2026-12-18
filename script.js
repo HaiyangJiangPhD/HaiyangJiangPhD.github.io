@@ -37,4 +37,3 @@ themeButton?.addEventListener("click", () => {
 });
 
 if (yearElement) yearElement.textContent = String(new Date().getFullYear());
-
